@@ -15,7 +15,9 @@ const ContactPage = () => {
 
   useEffect(() => {
     AOS.init({
-      once: false,
+      once: true,
+      offset: 20,
+      duration: 800,
     });
   }, []);
 

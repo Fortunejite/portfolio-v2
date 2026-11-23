@@ -142,12 +142,17 @@ export default function Portfolio() {
   useEffect(() => {
     // Initialize AOS once
     AOS.init({
-      once: false,
+      once: true,
+      offset: 20,
+      duration: 800,
     });
   }, []);
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
+    setTimeout(() => {
+      AOS.refresh();
+    }, 150);
   };
 
   const displayedProjects = projects.slice(0, 4);

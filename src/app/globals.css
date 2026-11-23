@@ -130,16 +130,20 @@
 
 * {
 	box-sizing: border-box;
-	scroll-behavior: smooth;
 	scrollbar-width: thin;
 	scrollbar-color: rgba(99, 102, 241, 0.3) rgba(12, 5, 53, 0.356);
 }
 
-html,
-body {
-	overflow-x: hidden;
+html {
 	background: #030014;
-	scroll-behavior: smooth !important;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	background: #030014;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 @keyframes blob {
@@ -212,7 +216,7 @@ body {
   }
 
   [data-aos] {
-	will-change: transform, opacity !important;
+	transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 
 

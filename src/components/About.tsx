@@ -172,26 +172,11 @@ StatCard.displayName = 'StatCard';
 const AboutPage = () => {
   // Optimized AOS initialization
   useEffect(() => {
-    const initAOS = () => {
-      AOS.init({
-        once: false,
-      });
-    };
-
-    initAOS();
-
-    // Debounced resize handler
-    let resizeTimer: string | number | NodeJS.Timeout | undefined;
-    const handleResize = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(initAOS, 250);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      clearTimeout(resizeTimer);
-    };
+    AOS.init({
+      once: true,
+      offset: 20,
+      duration: 800,
+    });
   }, []);
 
   return (

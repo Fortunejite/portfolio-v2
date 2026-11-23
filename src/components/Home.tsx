@@ -87,16 +87,11 @@ const Home = () => {
 
   // Optimize AOS initialization
   useEffect(() => {
-    const initAOS = () => {
-      AOS.init({
-        once: true,
-        offset: 10,
-      });
-    };
-
-    initAOS();
-    window.addEventListener('resize', initAOS);
-    return () => window.removeEventListener('resize', initAOS);
+    AOS.init({
+      once: true,
+      offset: 20,
+      duration: 800,
+    });
   }, []);
 
   useEffect(() => {
@@ -145,16 +140,16 @@ const Home = () => {
     style: { width: "100%", height: "100%" },
     className: `w-full h-full transition-all duration-500 ${
       isHovering 
-        ? "scale-[180%] sm:scale-[160%] md:scale-[150%] lg:scale-[145%] rotate-2" 
-        : "scale-[175%] sm:scale-[155%] md:scale-[145%] lg:scale-[140%]"
+        ? "scale-105 sm:scale-110 lg:scale-120 rotate-1" 
+        : "scale-100 sm:scale-105 lg:scale-115"
     }`
   };
 
   return (
-    <div className="min-h-screen bg-[#030014] overflow-hidden" id="Home">
+    <div className="min-h-dvh bg-[#030014] overflow-x-clip" id="Home">
       <div className={`relative z-10 transition-all duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}>
-        <div className="container mx-auto px-[5%] sm:px-6 lg:px-[0%] min-h-screen">
-          <div className="flex flex-col lg:flex-row items-center justify-center h-screen md:justify-between gap-0 sm:gap-12 lg:gap-20">
+        <div className="container mx-auto px-[5%] sm:px-6 lg:px-[0%] min-h-dvh">
+          <div className="flex flex-col lg:flex-row items-center justify-center min-h-dvh py-16 sm:py-20 lg:py-0 md:justify-between gap-6 sm:gap-12 lg:gap-20">
             {/* Left Column */}
             <div className="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
               data-aos="fade-right"

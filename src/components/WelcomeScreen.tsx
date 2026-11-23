@@ -18,7 +18,7 @@ const TypewriterEffect = ({ text }: { text: string }) => {
       } else {
         clearInterval(timer);
       }
-    }, 260);
+    }, 75);
     
     return () => clearInterval(timer);
   }, [text]);
@@ -32,9 +32,9 @@ const TypewriterEffect = ({ text }: { text: string }) => {
 };
 
 const BackgroundEffect = () => (
-  <div className="absolute inset-0 overflow-hidden">
-    <div className="absolute inset-0 bg-linear-to-r from-indigo-600/20 to-purple-600/20 blur-3xl animate-pulse" />
-    <div className="absolute inset-0 bg-linear-to-tr from-indigo-600/10 via-transparent to-purple-600/10 blur-2xl animate-float" />
+  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 bg-linear-to-r from-indigo-600/20 to-purple-600/20 blur-2xl animate-pulse" />
+    <div className="absolute inset-0 bg-linear-to-tr from-indigo-600/10 via-transparent to-purple-600/10 blur-xl" />
   </div>
 );
 
@@ -51,9 +51,17 @@ const WelcomeScreen = ({ onLoadingComplete }: { onLoadingComplete: () => void })
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && sessionStorage.getItem('portfolio_welcomed')) {
+      onLoadingComplete?.();
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('portfolio_welcomed', 'true');
+    }
+
     AOS.init({
-      duration: 1000,
-      once: false,
+      duration: 800,
+      once: true,
       mirror: false,
     });
 
@@ -61,33 +69,35 @@ const WelcomeScreen = ({ onLoadingComplete }: { onLoadingComplete: () => void })
       setIsLoading(false);
       setTimeout(() => {
         onLoadingComplete?.();
-      }, 1000);
-    }, 4000);
+      }, 500);
+    }, 2000);
     
     return () => clearTimeout(timer);
   }, [onLoadingComplete]);
 
+  const handleSkip = () => {
+    setIsLoading(false);
+    setTimeout(() => {
+      onLoadingComplete?.();
+    }, 300);
+  };
+
   const containerVariants: Variants = {
     exit: {
       opacity: 0,
-      scale: 1.05,
-      // filter: blur() intentionally removed — causes iOS Safari to go blank
-      // after the exit animation due to a compositor bug with fixed+blur elements
       transition: {
-        duration: 0.8,
+        duration: 0.5,
         ease: "easeInOut",
-        when: "beforeChildren",
-        staggerChildren: 0.1
       }
     }
   };
 
   const childVariants: Variants = {
     exit: {
-      y: -20,
+      y: -15,
       opacity: 0,
       transition: {
-        duration: 0.4,
+        duration: 0.3,
         ease: "easeInOut"
       }
     }
@@ -97,7 +107,8 @@ const WelcomeScreen = ({ onLoadingComplete }: { onLoadingComplete: () => void })
     <AnimatePresence>
       {isLoading && (
         <motion.div
-          className="fixed inset-0 bg-[#030014]"
+          className="fixed inset-0 z-50 bg-[#030014] select-none cursor-pointer"
+          onClick={handleSkip}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit="exit"
@@ -105,7 +116,7 @@ const WelcomeScreen = ({ onLoadingComplete }: { onLoadingComplete: () => void })
         >
           <BackgroundEffect />
           
-          <div className="relative min-h-screen flex items-center justify-center px-4">
+          <div className="relative min-h-dvh flex items-center justify-center px-4">
             <div className="w-full max-w-4xl mx-auto">
               {/* Icons */}
               <motion.div 
